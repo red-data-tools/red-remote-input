@@ -18,7 +18,7 @@ gem install red-remote-input
 To use Red Remote Input in your code, you need to require it first:
 
 ```rb
-require 'remote_input'
+require 'remote-input'
 ```
 
 Now you can use the `Downloader`, `CachePath`, and `ZipExtractor` classes for managing your data.
@@ -26,7 +26,7 @@ Now you can use the `Downloader`, `CachePath`, and `ZipExtractor` classes for ma
 Here's an example of how to download, cache, and extract a zip file using Red Remote Input:
 
 ```rb
-require 'remote_input'
+require 'remote-input'
 
 # Prepare the Downloader with your desired URL
 downloader = RemoteInput::Downloader.new("http://example.com/data.zip")

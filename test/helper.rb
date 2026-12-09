@@ -3,7 +3,7 @@ require "pathname"
 require "time"
 require "tmpdir"
 
-require "remote_input"
+require "remote-input"
 
 require "test-unit"
 
