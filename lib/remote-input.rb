@@ -1,7 +1,7 @@
-require_relative "remote_input/cache-entry"
-require_relative "remote_input/cache-path"
-require_relative "remote_input/downloader"
-require_relative "remote_input/zip-extractor"
+require_relative "remote-input/cache-entry"
+require_relative "remote-input/cache-path"
+require_relative "remote-input/downloader"
+require_relative "remote-input/zip-extractor"
 
 class RemoteInput
   class << self
