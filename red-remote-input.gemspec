@@ -23,6 +23,7 @@ Gem::Specification.new do |spec|
     "Gemfile",
     "#{spec.name}.gemspec",
   ]
+  spec.files += [".yardopts"]
   spec.files += Dir.glob("lib/**/*.rb")
   spec.files += Dir.glob("image/*.*")
 

@@ -13,6 +13,11 @@ class RemoteInput
   class Downloader
     class TooManyRedirects < Error; end
 
+    # @param url [String, URI::HTTP] The URL to be downloaded.
+    # @param fallback_urls [Array<String, URI::HTTP>] The URLs to be used
+    #   in order when the server returns `403 Forbidden` or `404 Not Found`.
+    # @param http_method [Symbol, nil] `:post` to use POST instead of GET.
+    # @param http_parameters [Hash, nil] The form data for POST.
     def initialize(url, *fallback_urls, http_method: nil, http_parameters: nil)
       @url = normalize_url(url)
       @fallback_urls = fallback_urls.collect { |fallback_url| normalize_url(fallback_url) }
