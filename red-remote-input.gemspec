@@ -23,15 +23,17 @@ Gem::Specification.new do |spec|
     "Gemfile",
     "#{spec.name}.gemspec",
   ]
-  spec.files += [".yardopts"]
   spec.files += Dir.glob("lib/**/*.rb")
   spec.files += Dir.glob("image/*.*")
+
+  spec.rdoc_options.concat(["--main", "README.md"])
+  spec.rdoc_options.concat(["--markup", "markdown"])
+  spec.extra_rdoc_files = ["README.md"]
 
   spec.add_runtime_dependency("rubyzip")
 
   spec.add_development_dependency("bundler")
   spec.add_development_dependency("rake")
+  spec.add_development_dependency("rdoc")
   spec.add_development_dependency("test-unit")
-  spec.add_development_dependency("yard")
-  spec.add_development_dependency("kramdown")
 end
