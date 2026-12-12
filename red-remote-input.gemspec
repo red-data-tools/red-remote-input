@@ -16,6 +16,7 @@ Gem::Specification.new do |spec|
   spec.summary = "A Ruby library for managing data download, cache, and extraction from URLs"
   spec.description = "A Ruby library for managing data download, cache, and extraction from URLs"
   spec.license = "MIT"
+  spec.required_ruby_version = ">= 3.1"
   spec.files = [
     "README.md",
     "LICENSE.txt",
