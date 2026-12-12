@@ -19,6 +19,7 @@ Gem::Specification.new do |spec|
   description = clean_white_space.call(entries[entries.index("Description") + 1])
   spec.summary, spec.description, = description.split(/\n\n+/, 3)
   spec.license = "MIT"
+  spec.required_ruby_version = ">= 3.1"
   spec.files = [
     "README.md",
     "LICENSE.txt",
