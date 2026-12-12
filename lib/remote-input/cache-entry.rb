@@ -1,8 +1,7 @@
 require_relative "cache-path"
 
 class RemoteInput
-  # @api private
-  class CacheEntry
+  class CacheEntry # :nodoc:
     def initialize(target)
       if target.is_a?(URI)
         initialize_url(target)
