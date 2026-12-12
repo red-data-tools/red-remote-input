@@ -36,7 +36,8 @@ class RemoteInput
   # The data is downloaded when it's needed for the first time. The
   # downloaded data is cached in the system cache directory. An
   # interrupted download is resumed from the downloaded part if the
-  # server supports it.
+  # server supports it. Redirects are followed and the download is
+  # retried when it times out.
   #
   #   * `fallback_urls`: The URLs to be used in order when `url` isn't
   #     available. See RemoteInput::Downloader.new for details.
