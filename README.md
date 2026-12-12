@@ -2,57 +2,79 @@
 
 [![Test](https://github.com/red-data-tools/red-remote-input/actions/workflows/test.yml/badge.svg)](https://github.com/red-data-tools/red-remote-input/actions/workflows/test.yml)
 
-Red Remote Input is a Ruby library designed to manage data download, cache, and extraction from specific URLs.
-Useful when you need to consistently retrieve, cache, and process data files from the Internet.
+## Description
 
-## Installation
+Red Remote Input is a Ruby library designed to read a remote file as a read-only IO-like object.
+
+You can use this library when you need to download and cache remote files automatically.
+
+## Main features
+
+  * Download: It follows redirects, retries on timeout and resumes an interrupted download automatically
+  * Cache: A downloaded file is cached automatically in the system cache directory for your platform
+  * IO-like: You can pass the input to libraries that read from IO such as CSV
+
+## Install
 
 To install Red Remote Input:
 
-```
-gem install red-remote-input
+```console
+$ gem install red-remote-input
 ```
 
 ## Usage
 
-To use Red Remote Input in your code, you need to require it first:
+Use `RemoteInput.open` to read a remote file like a local file:
 
-```rb
-require 'remote-input'
-```
+```ruby
+require "remote-input"
 
-Now you can use the `Downloader`, `CachePath`, and `ZipExtractor` classes for managing your data.
-
-Here's an example of how to download, cache, and extract a zip file using Red Remote Input:
-
-```rb
-require 'remote-input'
-
-# Prepare the Downloader with your desired URL
-downloader = RemoteInput::Downloader.new("http://example.com/data.zip")
-
-# Define where you want to cache the downloaded data
-cache_path = RemoteInput::CachePath.new("my_data_id")
-
-# Define your output path
-output_path = cache_path.base_dir + "data.zip"
-
-# Download and cache the data if it's not already cached
-downloader.download(output_path) unless File.exist?(output_path)
-
-# Prepare the ZipExtractor with your cached data
-zip_extractor = RemoteInput::ZipExtractor.new(output_path)
-
-# Extract files from the zip
-zip_extractor.extract_files do |input|
-  # Your code to process each input file
+RemoteInput.open("https://example.com/data.txt") do |input|
+  input.each_line do |line|
+    # Your code to process each line
+  end
 end
-
-# Clean up the cache directory
-cache_path.remove
 ```
 
-In this example, we download a zip file from `http://example.com/data.zip`, store it in a cache directory, and then extract all files from the zip. You can replace the URL with your actual data source.
+In this example, the file is downloaded and cached when `each_line` is called, not when `RemoteInput.open` is called. The cache is used after that, even in later runs. It isn't updated even if the remote file is changed. Replace `https://example.com/data.txt` with the URL of your remote file.
+
+Pass the input to CSV to parse a remote CSV file:
+
+```ruby
+require "csv"
+require "remote-input"
+
+RemoteInput.open("https://example.com/data.csv") do |input|
+  csv = CSV.new(input, headers: true)
+  csv.each do |row|
+    # Your code to process each row
+  end
+end
+```
+
+In this example, CSV reads the input like an IO. You can pass the input to other libraries that read from IO in the same way.
+
+Use `RemoteInput::ZipExtractor` to read files in a remote zip file:
+
+```ruby
+require "remote-input"
+
+RemoteInput.open("https://example.com/data.zip") do |zip_input|
+  zip_extractor = RemoteInput::ZipExtractor.new(zip_input)
+  zip_extractor.extract_files do |input|
+    # Your code to process each input
+  end
+end
+```
+
+In this example, each `input` reads a file in the zip directly from the zip file. The files aren't saved as local files.
+
+See the API documentation for details such as:
+
+  * `RemoteInput.new` for the options of `RemoteInput.open` such as `cache_path`, redirects, retries and resuming an interrupted download
+  * `RemoteInput#clear_cache` for removing the cache
+  * `RemoteInput#each_chunk` for processing data while downloading
+  * `RemoteInput::ZipExtractor#extract_file` for reading only one file in a zip
 
 ## Contributing
 
