@@ -29,6 +29,7 @@ Gem::Specification.new do |spec|
   ]
   spec.files += Dir.glob("lib/**/*.rb")
   spec.files += Dir.glob("image/*.*")
+  spec.files += Dir.glob("doc/text/*")
 
   spec.rdoc_options.concat(["--main", "README.md"])
   spec.rdoc_options.concat(["--markup", "markdown"])
